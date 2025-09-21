@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+
+# Virtualenv
+.venv/
+env/
+venv/
+poetry.lock
+
+# Environment
+.env
+
+# VSCode / PyCharm
+.vscode/
+.idea/

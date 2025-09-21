@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Campus Admin Agent",
+    "_postman_id": "campus-agent-sample",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": {"raw":"http://localhost:8000/students","host":["http://localhost:8000"],"path":["students"]},
+        "body": {
+          "mode":"raw",
+          "raw":"{ \"name\":\"Alice\",\"id\":\"S1001\",\"department\":\"CS\",\"email\":\"alice@example.com\" }"
+        }
+      }
+    },
+    {
+      "name": "Get students list",
+      "request": {
+        "method": "GET",
+        "url": {"raw":"http://localhost:8000/students","host":["http://localhost:8000"],"path":["students"]}
+      }
+    },
+    {
+      "name": "Chat (sync)",
+      "request": {
+        "method": "POST",
+        "header":[{"key":"Content-Type","value":"application/json"}],
+        "url":{"raw":"http://localhost:8000/chat","host":["http://localhost:8000"],"path":["chat"]},
+        "body":{"mode":"raw","raw":"{ \"conversation_id\":\"conv1\",\"message\":\"Add student John with id S2000 to department EE and email john@uni.edu\" }"}
+      }
+    },
+    {
+      "name": "Chat stream (SSE) - use EventSource in frontend",
+      "request": {
+        "method": "POST",
+        "header":[{"key":"Content-Type","value":"application/json"}],
+        "url":{"raw":"http://localhost:8000/chat/stream","host":["http://localhost:8000"],"path":["chat","stream"]},
+        "body":{"mode":"raw","raw":"{ \"conversation_id\":\"conv1\",\"message\":\"List students\" }"}
+      }
+    },
+    {
+      "name": "Analytics",
+      "request": {
+        "method": "GET",
+        "url":{"raw":"http://localhost:8000/analytics","host":["http://localhost:8000"],"path":["analytics"]}
+      }
+    }
+  ]
+}
